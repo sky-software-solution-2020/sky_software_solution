@@ -10,8 +10,8 @@ import {
 } from "../ui/sheet";
 
 const links = [
-  ["Home", "/"], ["Courses", "/courses"], ["Resume Builder", "/create-resume"],
-  ["Events", "/events"], ["Quiz", "/quiz-test"], ["About", "/about-us"],
+  ["Home", "/"], ["Courses", "/courses"], ["Job Resume", "/create-resume"],
+  ["Events", "/events"], ["Quiz", "/quiz-test"], ["About Us", "/about-us"],
 ];
 
 export default function Header() {
