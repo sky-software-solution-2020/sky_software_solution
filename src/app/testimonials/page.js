@@ -1,63 +1,26 @@
-'use client'
+"use client";
 
 import { useAppContext } from "@/components/context/AppContext";
-import { IconButton } from "@mui/material";
 import { useState } from "react";
-import { IoIosArrowDropdownCircle, IoIosArrowDropupCircle } from "react-icons/io";
+import { ChevronDown, ChevronUp, Quote } from "lucide-react";
 
-
-
-export default function Testemonials() {
+export default function Testimonials() {
   const [textExpand, setTextExpand] = useState("");
-  const { testimonials } = useAppContext()
-
+  const { testimonials } = useAppContext();
   return (
-    <div className="w-screen">
-      <div className="w-full flex items-center justify-center xl:mt-25 mt-20">
-        <h1 className="lg:text-5xl sm:text-3xl text-2xl font-bold text-blue-600 italic underline">
-          Message from Students
-        </h1>
-      </div>
-      <div className="w-full lg:p-10 p-5 grid xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-10">
-        {testimonials.length > 0 &&
-          testimonials.map((card, index) => <div key={index} className="w-full h-full flex flex-col items-center text-gray-600">
-            <div
-              className={
-                "rounded-lg relative bg-gray-300  overflow-hidden w-full transition-all duration-300 ease-out"}
-
-            >
-              <div className="w-full flex items-center justify-center gap-5 p-4">
-                <div className="w-18 rounded-full overflow-hidden p-1 border-2 border-blue-600">
-                  <img
-                    src={card.image}
-                    alt={card.name}
-                    className="object-cover rounded-full"
-                  />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h1 className="text-xl font-bold text-nowrap text-red-500">
-                    {card.name}
-                  </h1>
-                  <p className="text-sm font-semibold text-gray-600"><b>{card.Course}</b></p>
-                </div>
-              </div>
-              <div className="p-4">
-                <p
-                  className={`text-justify relative transition-all duration-300 ease-in-out ${textExpand === index ? "line-clamp-none" : "line-clamp-4"
-                    }`}
-                >
-                  {card.message}
-                </p>
-              </div>
-              <div className="w-full flex items-center justify-center px-4 pb-4">
-                <IconButton onClick={() => setTextExpand(textExpand === index ? "" : index)} className="p-0!">
-                  {textExpand === index ? <IoIosArrowDropupCircle className="text-4xl text-blue-600" /> : <IoIosArrowDropdownCircle className="text-4xl text-blue-600" />}
-                </IconButton>
-              </div>
-            </div>
-          </div>)
-        }
-      </div>
-    </div>
+    <main className="min-h-screen pt-28">
+      <section className="section-shell py-12">
+        <div className="text-center"><span className="section-kicker">Learner experiences</span><h1 className="section-title mt-4">Messages from our students</h1><p className="section-copy mx-auto mt-3">A few words from people who have learned and grown with us.</p></div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((card,index)=><article key={card._id || card.name || index} className="card-modern flex flex-col p-6">
+            <Quote className="text-violet-500" size={27}/>
+            <p className={`mt-4 text-sm leading-7 text-slate-600 ${textExpand===index ? "" : "line-clamp-5"}`}>{card.message}</p>
+            <button onClick={()=>setTextExpand(textExpand===index ? "" : index)} className="mt-3 flex items-center gap-2 self-start text-xs font-extrabold text-violet-700">{textExpand===index ? <>Show less <ChevronUp size={15}/></> : <>Read more <ChevronDown size={15}/></>}</button>
+            <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5"><img src={card.image} alt={card.name} className="h-12 w-12 rounded-full object-cover ring-2 ring-violet-100"/><div><h2 className="font-extrabold text-slate-900">{card.name}</h2><p className="text-xs font-semibold text-slate-500">{card.Course}</p></div></div>
+          </article>)}
+        </div>
+        {testimonials.length===0 && <p className="mt-10 text-center text-slate-500">Student stories will appear here soon.</p>}
+      </section>
+    </main>
   );
 }

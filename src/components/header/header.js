@@ -1,350 +1,102 @@
-import { Button } from "@mui/material";
+"use client";
+
 import Link from "next/link";
-import { useAppContext } from "../context/AppContext";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "../ui/sheet";
 import { useState } from "react";
-import { MdOutlineMenuOpen } from "react-icons/md";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import {
+  Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
+} from "../ui/sheet";
 
+const links = [
+  ["Home", "/"], ["Courses", "/courses"], ["Job Resume", "/create-resume"],
+  ["Events", "/events"], ["Quiz", "/quiz-test"], ["About Us", "/about-us"],
+];
 
-export default function Header({ home }) {
-  const { isScroll } = useAppContext();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    mobileNumber: "",
-    message: "",
-  });
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", mobileNumber: "", message: "" });
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const handleChange = (e) => setForm((current) => ({ ...current, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const response = await axios.post("/api/v1/form-submit", { form }, {
-      headers: {
-        'Content-Type': 'application/json',
+        headers: { "Content-Type": "application/json" },
+      });
+      if (response.status === 200) {
+        await Swal.fire({ title: "Thank you!", text: "Your enquiry has been submitted successfully.", icon: "success", confirmButtonColor: "#635bff" });
+        setForm({ name: "", email: "", mobileNumber: "", message: "" });
       }
-    })
-
-    if (response.status === 200) {
-      Swal.fire({
-        title: 'Success!',
-        icon: 'success',
-        text: 'Form Submitted Successfully.',
-        confirmButtonText: 'OK'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          setIsDisabled(false)
-        }
-      })
-    }
     } catch (error) {
-      Swal.fire({
-        title: 'Error!',
-        icon: 'error',
-        text: error.response.data.message,
-        confirmButtonText: 'OK'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          setIsDisabled(false)
-        }
-      })
-      
+      Swal.fire({ title: "Unable to submit", text: error?.response?.data?.message || "Please try again in a moment.", icon: "error", confirmButtonColor: "#635bff" });
     }
+  };
 
-  }
+  const EnquiryForm = () => (
+    <form className="flex flex-col gap-4 mt-5" onSubmit={handleSubmit}>
+      {[["name","Name","text"],["email","Email","email"],["mobileNumber","Mobile number","tel"]].map(([name,label,type]) => (
+        <label key={name} className="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+          {label}
+          <input type={type} name={name} value={form[name]} onChange={handleChange} required
+            maxLength={name === "mobileNumber" ? 10 : undefined}
+            minLength={name === "mobileNumber" ? 10 : undefined}
+            placeholder={`Enter your ${label.toLowerCase()}`} className="w-full px-4 py-3" />
+        </label>
+      ))}
+      <label className="flex flex-col gap-2 text-sm font-semibold text-slate-700">
+        Message
+        <textarea name="message" value={form.message} onChange={handleChange} required rows={4}
+          placeholder="Tell us what you're looking for..." className="w-full px-4 py-3 resize-none" />
+      </label>
+      <button type="submit" className="primary-btn w-full">Send enquiry <ArrowUpRight size={17} /></button>
+    </form>
+  );
 
   return (
-    <div className={`w-screen fixed z-50 ${!home ? "bg-white" : ""}`}>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-5 pt-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-white/85 px-4 sm:px-6 py-3 shadow-[0_8px_35px_rgba(28,39,71,.09)] backdrop-blur-xl">
+        <Link href="/" className="flex items-center gap-3 min-w-0">
+          <img src="https://res.cloudinary.com/dhelke9k1/image/upload/v1745390515/Screenshot_2022-06-20_100555_1_unxj7n.png" alt="Sky Software Solution" className="h-10 w-10 rounded-xl object-contain" />
+          <span className="leading-tight">
+            <span className="block text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900">Sky Software</span>
+            <span className="block text-[11px] font-semibold tracking-[.16em] uppercase text-violet-600">Solution</span>
+          </span>
+        </Link>
 
-      <div className="hidden xl:block">
-        <div
-          className={`h-20 relative flex items-center justify-between py-4 px-5 bg-gradient-to-b from-[#155DFC] to-[#1E64FD] shadow-2xl"`}
-        >
-          <div className="flex items-center gap-3">
-            <img
-              className="w-15 "
-              src="https://res.cloudinary.com/dhelke9k1/image/upload/v1745390515/Screenshot_2022-06-20_100555_1_unxj7n.png"
-              alt="logo"
-            />
-            <div className="flex flex-col items-center text-white">
-              <p className="text-xl font-bold">Sky Software Solution</p>
-              <p className="text-[11px] font-semibold">
-                &quot;Elevating Ideas with Smart Technology&quot;
-              </p>
-            </div>
-          </div>
+        <nav className="hidden lg:flex items-center gap-1">
+          {links.map(([label, href]) => (
+            <Link key={href} href={href} className="rounded-xl px-3 py-2 text-[13px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-700">{label}</Link>
+          ))}
+        </nav>
 
-          <div className="flex items-center gap-5">
-            <div className="flex items-center justify-center gap-5">
-              <Link className="text-xl font-bold text-white" href="/">
-                Home
-              </Link>
-              <Link className="text-xl font-bold text-white" href="/courses">
-                Course
-              </Link>
-              <Link
-                className="text-xl font-bold text-white"
-                href="/create-resume"
-              >
-                Resume
-              </Link>
-              <Link className="text-xl font-bold text-white" href="/events">
-                Event
-              </Link>
-              <Link className="text-xl font-bold text-white" href="/quiz-test">
-                Quiz Test
-              </Link>
-              <Link className="text-xl font-bold text-white" href="/about-us">
-                About Us
-              </Link>
-            </div>
-
-            <Sheet>
-              <SheetTrigger className="bg-white cursor-pointer text-blue-600 font-bold p-2 rounded-2xl">
-                Enquiry Now!
-              </SheetTrigger>
-              <SheetContent side="right">
-                <SheetHeader>
-                  <SheetTitle>Contact Form</SheetTitle>
-
-                  <form
-                    className="flex flex-col gap-5 mt-5"
-                    onSubmit={handleSubmit}
-                  >
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[18px] font-semibold text-gray-600">
-                        Name
-                      </label>
-                      <input
-                        type="text"
-                        className="border-2 border-gray-300 rounded-md p-2 w-full"
-                        placeholder="Enter your name"
-                        name="name"
-                        value={form.name}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[18px] font-semibold text-gray-600">
-                        Email
-                      </label>
-                      <input
-                        type="email"
-                        className="border-2 border-gray-300 rounded-md p-2 w-full"
-                        placeholder="Enter your name"
-                        name="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[18px] font-semibold text-gray-600">
-                        Mobile No.
-                      </label>
-                      <input
-                        type="tel"
-                        className="scrollButton border-2 border-gray-300 rounded-md p-2 w-full"
-                        placeholder="Enter your name"
-                        required
-                        maxLength={10}
-                        minLength={10}
-                        name="mobileNumber"
-                        value={form.mobileNumber}
-                        onChange={handleChange}
-                      />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <label className="text-[18px] font-semibold text-gray-600">
-                        Message
-                      </label>
-                      <textarea
-                        type="text"
-                        className="h-20 border-2 border-gray-300 rounded-md p-2 w-full resize-none"
-                        placeholder="Type your message here..."
-                        name="message"
-                        value={form.message}
-                        onChange={handleChange}
-                        required
-                      />
-                    </div>
-                    <Button
-                      type="submit"
-                      className="bg-blue-600! text-white! font-bold! capitalize! text-xl!"
-                    >
-                      Submit
-                    </Button>
-                  </form>
-                </SheetHeader>
-              </SheetContent>
-            </Sheet>
-
-            {/* <Link href={'/users/login-register'} className="bg-white text-blue-600 font-bold p-2  rounded-2xl cursor-pointer">
-                Login / Register
-              </Link> */}
-          </div>
-        </div>
-      </div>
-
-      <div
-        className={` p-2 relative flex items-center justify-between bg-gradient-to-b from-[#155DFC] to-[#1E64FD] shadow-2xl xl:hidden`}
-      >
-        <div className="flex w-full items-center justify-between gap-5">
+        <div className="flex items-center gap-2">
           <Sheet>
-            <SheetTrigger className="bg-white cursor-pointer text-blue-600 font-bold p-1 rounded-full">
-              <MdOutlineMenuOpen className="text-3xl" />
-            </SheetTrigger>
-            <SheetContent side="top">
+            <SheetTrigger className="primary-btn !py-2.5 !px-4 text-sm">Enquire <ArrowUpRight size={15} /></SheetTrigger>
+            <SheetContent side="right" className="overflow-y-auto">
               <SheetHeader>
-                <SheetTitle>
-                  <div className="flex justify-center items-center gap-3 border-b-2 border-blue-600 pb-5">
-                    <img
-                      className="w-15"
-                      src="https://res.cloudinary.com/dhelke9k1/image/upload/v1745390515/Screenshot_2022-06-20_100555_1_unxj7n.png"
-                      alt="logo"
-                    />
-                    <div className="flex flex-col items-center text-blue-600">
-                      <p className="text-xl font-bold">Sky Software Solution</p>
-                      <p className="text-[11px] font-semibold">
-                        &quot;Elevating Ideas with Smart Technology&quot;
-                      </p>
-                    </div>
-                  </div>
-                </SheetTitle>
-
-                <div className="flex flex-col p-5  justify-center gap-5">
-                  <Link className="text-xl font-bold text-blue-600" href="/">
-                    Home
-                  </Link>
-                  <Link
-                    className="text-xl font-bold text-blue-600"
-                    href="/courses"
-                  >
-                    Course
-                  </Link>
-                  <Link
-                    className="text-xl font-bold text-blue-600"
-                    href="/create-resume"
-                  >
-                    Resume
-                  </Link>
-                  <Link
-                    className="text-xl font-bold text-blue-600"
-                    href="/events"
-                  >
-                    Event
-                  </Link>
-                  <Link
-                    className="text-xl font-bold text-blue-600"
-                    href="/quiz-test"
-                  >
-                    Quiz Text
-                  </Link>
-                  <Link
-                    className="text-xl font-bold text-blue-600"
-                    href="/about-us"
-                  >
-                    About Us
-                  </Link>
-                </div>
+                <SheetTitle className="text-2xl font-extrabold text-slate-900">Let&apos;s talk</SheetTitle>
+                <p className="text-sm text-slate-500">Share your details and our team will get in touch.</p>
+                <EnquiryForm />
               </SheetHeader>
             </SheetContent>
           </Sheet>
-
-          <Sheet>
-            <SheetTrigger className="bg-white cursor-pointer text-blue-600 font-bold p-2 rounded-2xl">
-              Enquiry Now!
-            </SheetTrigger>
-            <SheetContent side="right">
-              <SheetHeader>
-                <SheetTitle>Contact Form</SheetTitle>
-
-                <form
-                  className="flex flex-col gap-5 mt-5"
-                  onSubmit={handleSubmit}
-                >
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[18px] font-semibold text-gray-600">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      className="border-2 border-gray-300 rounded-md p-2 w-full"
-                      placeholder="Enter your name"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[18px] font-semibold text-gray-600">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      className="border-2 border-gray-300 rounded-md p-2 w-full"
-                      placeholder="Enter your name"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[18px] font-semibold text-gray-600">
-                      Mobile No.
-                    </label>
-                    <input
-                      type="tel"
-                      className="scrollButton border-2 border-gray-300 rounded-md p-2 w-full"
-                      placeholder="Enter your name"
-                      required
-                      maxLength={10}
-                      minLength={10}
-                      name="mobileNumber"
-                      value={form.mobileNumber}
-                      onChange={handleChange}
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label className="text-[18px] font-semibold text-gray-600">
-                      Message
-                    </label>
-                    <textarea
-                      type="text"
-                      className="h-20 border-2 border-gray-300 rounded-md p-2 w-full resize-none"
-                      placeholder="Type your message here..."
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    className="bg-blue-600! text-white! font-bold! capitalize! text-xl!"
-                  >
-                    Submit
-                  </Button>
-                </form>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
+          <button aria-label="Toggle navigation" onClick={() => setMenuOpen(!menuOpen)} className="lg:hidden grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-800">
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
-    </div>
+      {menuOpen && (
+        <nav className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white bg-white/95 p-3 shadow-xl backdrop-blur-xl lg:hidden animate-fade-up">
+          {links.map(([label, href]) => (
+            <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between rounded-xl px-4 py-3 font-bold text-slate-700 hover:bg-violet-50 hover:text-violet-700">
+              {label}<ArrowUpRight size={16} />
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

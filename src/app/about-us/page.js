@@ -1,99 +1,25 @@
-import Link from 'next/link';
+import Link from "next/link";
+import { ArrowRight, BookOpen, Code2, Laptop, Users, Target, Lightbulb } from "lucide-react";
 
-const AboutUs = () => {
+const offers = [
+  { title: "Web & App Development", desc: "HTML, CSS, JavaScript, React, PHP and Android development.", img: "https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763789/Website-Mobile-App-Design-Development-009_bbccmj.jpg", icon: <Code2/> },
+  { title: "Programming Courses", desc: "Python, Java, C++, data structures and problem-solving.", img: "https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763518/top-programming-languages_e2sqlg.jpg", icon: <Laptop/> },
+  { title: "Basic Computer", desc: "MS Office, Excel, PowerPoint, Word and essential digital skills.", img: "https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748764099/Top-11-Basic-Computer-Courses-To-Upskill-Yourself_zubhzm.png", icon: <BookOpen/> },
+];
+
+export default function AboutUs() {
   return (
-    <section className="px-6 py-12 w-screen mt-10 xl:mt-20">
-      {/* Hero Section */}
-      <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
-        <div className="md:w-1/2">
-          <h1 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold mb-4 text-blue-800">About Sky Software Solution</h1>
-          <p className="text-gray-700 text-lg text-justify">
-            Sky Software Solution is Neemuch’s trusted hub for IT training, software development, and digital transformation.
-            We are dedicated to equipping students and professionals with in-demand skills in programming, web development,
-            accounting software, and digital marketing.
-          </p>
+    <main className="pt-28">
+      <section className="section-shell py-12 sm:py-16">
+        <span className="section-kicker">About Sky Software Solution</span>
+        <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+          <div><h1 className="section-title">Technology education with a practical point of view.</h1><p className="section-copy mt-5 text-lg">Sky Software Solution is Neemuch&apos;s hub for IT training, software development and digital transformation. We help students and professionals build in-demand skills through structured learning and hands-on practice.</p><Link href="/courses" className="primary-btn mt-7">Explore learning paths <ArrowRight size={17}/></Link></div>
+          <div className="relative"><div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-violet-200 to-emerald-100 blur-xl"/><img src="https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763175/WhatsApp_Image_2025-05-14_at_5.16.23_PM_n0c7jw.jpg" alt="Training at Sky Software Solution" className="relative h-[330px] w-full rounded-[2rem] object-cover shadow-2xl sm:h-[430px]"/></div>
         </div>
-        <div className="md:w-1/2">
-          <img
-            src="https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763175/WhatsApp_Image_2025-05-14_at_5.16.23_PM_n0c7jw.jpg"
-            alt="Training at Sky Software"
-            className="rounded-lg shadow-md"
-          />
-        </div>
-      </div>
-
-      {/* Mission Section */}
-      <div className="flex flex-col md:flex-row-reverse items-center gap-8 mb-12">
-        <div className="md:w-1/2">
-          <h2 className="text-2xl font-semibold text-blue-700 mb-3">Our Mission</h2>
-          <p className="text-gray-600 text-justify">
-            Our mission is to bridge the gap between academic education and real-world IT demands. We aim to provide
-            affordable, practical, and career-oriented learning to students in smaller towns like Neemuch, helping them compete
-            on a global stage.
-          </p>
-          <p className="mt-2 text-gray-600 text-justify">
-            Whether you&apos;re a beginner or a tech enthusiast looking to upskill, our structured courses and live projects
-            ensure that you gain both theoretical knowledge and hands-on experience.
-          </p>
-        </div>
-        <div className="md:w-1/2">
-          <img
-            src="https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763278/WhatsApp_Image_2025-05-15_at_10.20.15_AM_qjengr.jpg"
-            alt="Students learning"
-            className="rounded-lg shadow-md"
-          />
-        </div>
-      </div>
-
-      {/* What We Offer */}
-      <div className="mb-12">
-        <h2 className="text-2xl font-semibold text-blue-700 mb-6">What We Offer</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { title: 'Web & App Development', desc: 'HTML, CSS, JavaScript, React, PHP, Android (Kotlin/Java)', img: 'https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763789/Website-Mobile-App-Design-Development-009_bbccmj.jpg' },
-            { title: 'Programming Courses', desc: 'Python, Java, C++, Data Structures', img: 'https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748763518/top-programming-languages_e2sqlg.jpg' },
-            { title: 'Basic Computer', desc: 'Ms Office, Excel, Powerpoint, Word, Notepad, Wordpad, Paint', img: 'https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748764099/Top-11-Basic-Computer-Courses-To-Upskill-Yourself_zubhzm.png' },
-            
-          ].map((item, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-md p-4 hover:shadow-xl transition">
-              <div className='h-[250px] overflow-hidden'>
-                <img
-                src={item.img}
-                alt={item.title}
-                className="rounded-md mb-4 w-full"
-              />
-              </div>
-              <Link href={'/courses'} className="font-semibold text-lg mb-2 text-blue-600">{item.title}</Link>
-              <p className="text-gray-600 mt-3">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Why Choose Us */}
-      <div className="bg-blue-50 rounded-xl p-8 mb-12">
-        <h2 className="text-2xl font-semibold text-blue-800 mb-4">Why Choose Us?</h2>
-        <ul className="list-disc list-inside text-gray-700 space-y-2">
-          <li>Experienced mentors with industry background</li>
-          <li>Live project training and real-time applications</li>
-          <li>Flexible batch timings for students and professionals</li>
-          <li>Affordable fee structure and installment plans</li>
-          <li>Career guidance, resume building, and placement assistance</li>
-        </ul>
-      </div>
-
-      {/* Closing Section */}
-      <div className="text-center">
-        <h3 className="text-xl font-bold text-blue-700 mb-2">Join the Digital Future</h3>
-        <p className="text-gray-700 mb-6">
-          Be part of a growing community of learners and tech leaders. Let&apos;s build skills that create opportunities.
-        </p>
-        <Link href={'/courses'} className="bg-blue-600 font-bold text-white px-6 py-3 rounded hover:bg-blue-700 transition">
-          Explore Courses
-        </Link>
-      </div>
-    </section>
+      </section>
+      <section className="bg-white py-16 sm:py-20"><div className="section-shell grid gap-10 lg:grid-cols-2 lg:items-center"><div><span className="section-kicker">Our purpose</span><h2 className="section-title mt-4">Make learning relevant to real opportunities.</h2><p className="section-copy mt-4">Our mission is to bridge the gap between academic education and real-world IT demands. We aim to make practical, career-oriented learning accessible to students and professionals, with live projects that connect concepts to application.</p></div><div className="grid gap-4 sm:grid-cols-2"><div className="card-modern p-6"><Target className="text-violet-600" size={28}/><h3 className="mt-4 font-extrabold">Our mission</h3><p className="mt-2 text-sm text-slate-500">Build skills that translate into confidence and capability.</p></div><div className="card-modern bg-emerald-50 p-6"><Lightbulb className="text-emerald-700" size={28}/><h3 className="mt-4 font-extrabold">Our approach</h3><p className="mt-2 text-sm text-slate-600">Learn the fundamentals, practise and create.</p></div></div></div></section>
+      <section className="section-shell py-16 sm:py-20"><div className="text-center"><span className="section-kicker">What we offer</span><h2 className="section-title mt-4">Learning paths for every starting point</h2><p className="section-copy mx-auto mt-3">Build your foundation or deepen your technical skills with guided training.</p></div><div className="mt-10 grid gap-6 md:grid-cols-3">{offers.map((item)=><article key={item.title} className="card-modern group overflow-hidden"><div className="h-52 overflow-hidden"><img src={item.img} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/></div><div className="p-6"><span className="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-violet-700">{item.icon}</span><h3 className="mt-4 text-xl font-extrabold">{item.title}</h3><p className="mt-2 text-sm text-slate-500">{item.desc}</p><Link href="/courses" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-700">View courses <ArrowRight size={16}/></Link></div></article>)}</div></section>
+      <section className="section-shell pb-20"><div className="rounded-[2rem] bg-[#171b32] p-8 text-white sm:p-12"><div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"><div><span className="text-xs font-bold uppercase tracking-[.18em] text-violet-300">Why learn with us</span><h2 className="mt-3 text-3xl font-black sm:text-4xl">Support that goes beyond the classroom.</h2><p className="mt-3 max-w-xl text-slate-300">Experienced mentors, practical projects and guidance to help you move forward.</p></div><ul className="grid gap-3 text-sm text-slate-200 sm:grid-cols-2">{["Experienced mentors","Live project training","Flexible batch timings","Affordable fee structure","Career guidance","Resume building support"].map(x=><li key={x} className="flex items-center gap-2"><Users size={16} className="text-emerald-300"/>{x}</li>)}</ul></div><div className="mt-9 border-t border-white/10 pt-7"><Link href="/courses" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold !text-violet-700">Join the digital future <ArrowRight size={17}/></Link></div></div></section>
+    </main>
   );
-};
-
-export default AboutUs;
+}
