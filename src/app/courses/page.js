@@ -1,87 +1,31 @@
 "use client";
 
 import { useAppContext } from "@/components/context/AppContext";
-import { Button } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-
+import { ArrowUpRight, BookOpen } from "lucide-react";
 
 export default function Courses() {
-  const { courses } = useAppContext()
+  const { courses } = useAppContext();
   const router = useRouter();
-  const [loader, setLoader] = useState(true)
+  const [loader, setLoader] = useState(true);
+  const category = [...new Set(courses.map((course) => course.category).filter(Boolean))];
 
-  function filterCategory(array) {
-    let category = [];
+  useEffect(() => { const timer = setTimeout(() => setLoader(false), 450); return () => clearTimeout(timer); }, []);
 
-    for (let course of array) {
-      if (!category.includes(course.category)) {
-        category.push(course.category);
-      }
-    }
-    return category;
-  }
-
-  const category = filterCategory(courses);
-
-  const handleRedirectCourseDetailsPage = (coursename) => {
-    router.push(`/courses/course-details/overview/${coursename}`);
-  };
-
-  useEffect(() => {
-    setTimeout(() => { setLoader(false) }, 1000)
-  }, [])
-
-  return (
-    <>
-
-      {
-        loader ? <div className="w-screen h-screen items-center flex justify-center">
-          <div className="spinner"></div>
-        </div> : <div className="w-screen pt-15">
-          <div className="w-auto m-2 p-2 sm:m-5 sm:p-5 gap-5 flex items-center flex-col">
-            <h1 className="text-3xl md:text-5xl font-bold text-blue-600 border-b-4 pb-2 border-blue-600 inline-block">
-              Our Courses
-            </h1>
-            <div className="w-full p-2 xl:p-5 xl:px-25 flex flex-col gap-10">
-              {category.map((cete, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col gap-8 border-b-3 border-gray-300 pb-10"
-                >
-                  <p className="capitalize text-xl sm:text-2xl lg:text-3xl font-bold text-gray-600">
-                    {cete}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-5 sm:gap-x-15 lg:gap-x-20 gap-y-10">
-                    {courses.length > 0 &&
-                      courses
-                        .filter((course) => course.category === cete)
-                        .map((course, idx) => (
-                          <div className="flex flex-col gap-3 cursor-pointer" key={idx} onClick={() =>
-                            handleRedirectCourseDetailsPage(course.courseName)
-                          }>
-                            <img
-                              className="rounded-2xl w-full"
-                              src={course.avatarImage}
-                              alt={course.courseName}
-                            />
-                            <Button
-                              className="bg-blue-600! rounded-2xl! text-white! font-bold! capitalize!"
-                              onClick={() =>
-                                handleRedirectCourseDetailsPage(course.courseName)
-                              }
-                            >
-                              {course.courseName}
-                            </Button>
-                          </div>
-                        ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+  return loader ? <div className="flex min-h-[70vh] items-center justify-center"><div className="spinner"/></div> : (
+    <main className="min-h-screen pt-28">
+      <section className="section-shell py-12">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#24234c] via-[#403b91] to-[#625bff] px-7 py-12 text-white sm:px-12 sm:py-16">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold uppercase tracking-widest text-violet-100"><BookOpen size={14}/> Learning catalogue</span>
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">Find the skill you want to build.</h1>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-indigo-100 sm:text-base">Explore practical courses across programming, development and essential computer skills.</p>
         </div>
-      }
-    </>
+        <div className="mt-12 space-y-14">
+          {category.map((cat) => <section key={cat}><div className="mb-6 flex items-end justify-between gap-4 border-b border-slate-200 pb-4"><div><p className="text-xs font-extrabold uppercase tracking-[.16em] text-violet-600">Explore category</p><h2 className="mt-2 text-2xl font-black capitalize text-slate-900 sm:text-3xl">{cat}</h2></div><span className="text-sm font-semibold text-slate-400">{courses.filter((c)=>c.category===cat).length} courses</span></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{courses.filter((course)=>course.category===cat).map((course,idx)=><button key={course._id || course.courseName || idx} onClick={()=>router.push(`/courses/course-details/overview/${course.courseName}`)} className="card-modern group overflow-hidden text-left"><div className="overflow-hidden bg-slate-100"><img src={course.avatarImage} alt={course.courseName} className="h-48 w-full object-cover transition duration-500 group-hover:scale-105"/></div><div className="flex items-center justify-between gap-3 p-5"><span><span className="text-xs font-bold uppercase tracking-wider text-violet-600">{course.category}</span><span className="mt-1 block text-lg font-extrabold text-slate-900">{course.courseName}</span></span><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700 group-hover:bg-violet-600 group-hover:text-white"><ArrowUpRight size={18}/></span></div></button>)}</div></section>)}
+          {courses.length===0 && <p className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500">Courses are being updated. Please check back soon.</p>}
+        </div>
+      </section>
+    </main>
   );
 }

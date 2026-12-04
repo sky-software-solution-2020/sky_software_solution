@@ -19,7 +19,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" href="https://res.cloudinary.com/dhelke9k1/image/upload/v1745390515/Screenshot_2022-06-20_100555_1_unxj7n.png" />
       </head>
-      <body className="overflow-x-hidden h-screen flex relative">
+      <body className="min-h-screen overflow-x-hidden flex flex-col">
         <AppProvider>{children}</AppProvider>
       </body>
     </html>

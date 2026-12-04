@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import Header from "../header/header";
 import { usePathname } from "next/navigation";
 import Footer from "../footer/footer";
@@ -12,72 +12,44 @@ export function AppProvider({ children }) {
   const [isScroll, setIsScroll] = useState(false);
   const [courses, setCourses] = useState([]);
   const [testimonials, setTestimonials] = useState([]);
-
   const pathName = usePathname();
 
-  const values = {
-    isScroll,
-    setIsScroll,
-    courses,
-    testimonials
-  };
-
-  const firstLoad = useRef(true);
+  const values = { isScroll, setIsScroll, courses, testimonials };
 
   useEffect(() => {
-    if (!firstLoad.current) {
-      window.location.reload();
-    }
-
-    firstLoad.current = false;
-  }, [pathName]);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [pathName]);
 
   useEffect(() => {
     async function fetchCourse() {
       try {
-        const response = await axios.get(
-          `/api/v1/courses`
-        );
-
+        const response = await axios.get("/api/v1/courses");
         setCourses(response.data);
       } catch (error) {
-        return
+        console.error("Unable to load courses", error);
+      }
+    }
+    async function fetchTestimonials() {
+      try {
+        const response = await axios.get("/api/v1/testimonials");
+        setTestimonials(response.data);
+      } catch (error) {
+        console.error("Unable to load testimonials", error);
       }
     }
     fetchCourse();
-
-
-    async function fetchTestimonials() {
-      try {
-        const response = await axios.get(
-          `/api/v1/testimonials`
-        );
-
-        setTestimonials(response.data);
-      } catch (error) {
-        return
-      }
-    }
     fetchTestimonials();
   }, []);
 
+  const standalonePage = pathName.includes("/login-register") || pathName.includes("/quiz-test/questions");
+
   return (
     <AppContext.Provider value={values}>
-      {
-        pathName.includes("/login-register") || pathName.includes("/quiz-test/questions") ?
-          <div className="container">
-            <main>{children}</main>
-          </div> :
-          <div className="container">
-            <Header home={pathName === "/"} />
-            <main>{children}</main>
-            <Footer />
-          </div>
-      }
+      <div className="min-h-screen w-full">
+        {!standalonePage && <Header />}
+        <main className="w-full">{children}</main>
+        {!standalonePage && <Footer />}
+      </div>
     </AppContext.Provider>
   );
 }
