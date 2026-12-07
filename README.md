@@ -1,20 +1,20 @@
-🚀 Sky Software Solution – Website Redesign
-🌐 Project Overview
+🚀 Sky Software Solution – Website Redesign <br><br>
 
-A modern website redesign project for Sky Software Solution, focused on creating an attractive UI, responsive layouts, and an improved user experience.
+🌐 Project Overview :- <br>
+A modern website redesign project for Sky Software Solution, focused on creating an attractive UI, responsive layouts, and an improved user experience.<br><br>
 
-📌 Project Details :-
-🏢 Organization: Sky Software Solution
-🎯 Project Type: Website Redesign
-💼 Role: Website Designer & Developer Collaborator
+📌 Project Details :-<br>
+🏢 Organization: Sky Software Solution<br>
+🎯 Project Type: Website Redesign<br>
+💼 Role: Website Designer & Developer Collaborator<br><br>
 
-✨ My Contributions :-
-🎨 Redesigned the overall website interface.
-🖥️ Improved the visual design and user interface.
-📱 Created responsive layouts for different screen sizes.
-⚡ Focused on better navigation and user experience.
+✨ My Contributions :-<br>
+🎨 Redesigned the overall website interface.<br>
+🖥️ Improved the visual design and user interface.<br>
+📱 Created responsive layouts for different screen sizes.<br>
+⚡ Focused on better navigation and user experience.<br><br>
 
-🛠️ Technologies Used :-
-HTML5 – Website structure
-CSS3 – Styling and responsive design
+🛠️ Technologies Used :-<br>
+HTML5 – Website structure<br>
+CSS3 – Styling and responsive design<br>
 JavaScript – Interactive functionality
