@@ -4,6 +4,13 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useAppContext } from "@/components/context/AppContext";
 import { ArrowRight, ArrowUpRight, Code2, GraduationCap, Laptop, Sparkles, Play, CheckCircle2, Quote } from "lucide-react";
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaEnvelope } from "react-icons/fa";
+import {
+  SiWhatsapp,
+  SiFacebook,
+  SiInstagram,
+  SiGmail,
+} from "react-icons/si";
 
 const heroImage = "https://res.cloudinary.com/dm4yt4r0k/image/upload/v1748761540/1699551909901_i9qlyo.png";
 const highlights = [
@@ -114,14 +121,51 @@ export default function Home() {
           <div className="relative"><span className="text-xs font-extrabold uppercase tracking-[.2em] text-violet-200">Your future starts here</span><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-black tracking-tight sm:text-5xl">Ready to turn your interest into a skill?</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">Explore our learning paths or send us an enquiry. We&apos;ll help you find a good place to begin.</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/courses" className="rounded-xl bg-white px-6 py-3 font-extrabold !text-violet-700 !hover:bg-violet-50">Explore courses</Link><Link href="/about-us" className="rounded-xl border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">Know more</Link></div></div>
         </div>
       </section>
-      <div className="fixed right-0 top-1/2 z-40 -translate-y-1/2" onMouseEnter={()=>setActiveSocial(true)} onMouseLeave={()=>setActiveSocial(false)}>
-        <div className={`flex flex-col gap-2 rounded-l-2xl border border-r-0 border-slate-200 bg-white/90 p-2 shadow-xl backdrop-blur transition-transform ${activeSocial ? "translate-x-0" : "translate-x-1"}`}>
-          <Link href="https://wa.me/919575113506" target="_blank" className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-xs font-black text-emerald-700 hover:bg-emerald-100">WA</Link>
-          <Link href="https://www.facebook.com/SkySoftwareSolution1" target="_blank" className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 font-black text-blue-700 hover:bg-blue-100">f</Link>
-          <Link href="https://www.instagram.com/skysoftwaresolution" target="_blank" className="grid h-10 w-10 place-items-center rounded-xl bg-pink-50 text-xs font-black text-pink-700 hover:bg-pink-100">ig</Link>
-          <Link href="mailto:skysoftware2020@gmail.com" className="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-xs font-black text-orange-700 hover:bg-orange-100">@</Link>
-        </div>
-      </div>
+    <div
+  className="fixed right-0 top-1/2 z-40 -translate-y-1/2"
+  onMouseEnter={() => setActiveSocial(true)}
+  onMouseLeave={() => setActiveSocial(false)}
+>
+  <div
+    className={`flex flex-col gap-2 rounded-l-2xl border border-r-0 border-slate-200 bg-white/90 p-2 shadow-xl backdrop-blur transition-transform ${
+      activeSocial ? "translate-x-0" : "translate-x-1"
+    }`}
+  >
+   <Link href="https://wa.me/919575113506" target="_blank"
+  className="grid h-10 w-10 place-items-center rounded-xl bg-white hover:scale-110 transition">
+  <SiWhatsapp className="text-2xl text-[#25D366]" />
+</Link>
+
+<Link href="https://www.facebook.com/SkySoftwareSolution1" target="_blank"
+  className="grid h-10 w-10 place-items-center rounded-xl bg-white hover:scale-110 transition">
+  <SiFacebook className="text-2xl text-[#1877F2]" />
+</Link>
+
+<Link
+  href="https://www.instagram.com/skysoftwaresolution"
+  target="_blank"
+  className="grid h-10 w-10 place-items-center rounded-xl bg-white transition hover:scale-110"
+>
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+    alt="Instagram"
+    className="h-7 w-7 object-contain"
+  />
+</Link>
+<Link
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=skysoftware2020@gmail.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="grid h-10 w-10 place-items-center rounded-xl bg-white transition hover:scale-110"
+>
+  <img
+    src="https://fonts.gstatic.com/s/i/productlogos/gmail_2020q4/v8/192px.svg"
+    alt="Gmail"
+    className="h-7 w-7"
+  />
+</Link>
+  </div>
+</div>
     </main>
   );
 }
